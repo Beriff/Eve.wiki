@@ -17,12 +17,12 @@ Elements are placed inside a `UIGroup`, which handles the actual rendering and e
 
 Each control has three methods related to rendering: `GetRenderTarget()`, `DrawControl()` and `DrawControlTop()`. The rendering starts by generating an element's texture and then drawing with `DrawControl()` on it. Then, we get all of the children's textures (via `Children[n].GetRenderTarget()`) and render them on that texture, then we finish it all with a final call to `DrawControlTop()` which renders on top of everything. After that we store that texture in `Control.LocalRenderTarget` which we return when `GetRenderTarget()` is called. The whole drawing process is done again whenever `Control.NeedsRedraw` gets set to `true`. Usually, in custom controls, you only have to override `DrawControl()` and `DrawControlTop()`, but if you're overriding `GetLocalTarget()`, remember to handle the redrawing logic.
 
-You may issue element redrawing by calling `RequestRedraw()` which propagates that signal upstream, up to the root element (therefore, the whole path from root element to the current one will be redrawn, while the sibling nodes will remain intact.
+You may issue element redrawing by calling `RequestRedraw()` which propagates that signal upstream, up to the root element (therefore, the whole path from root element to the current one will be redrawn, while the sibling nodes will remain intact).
 
 Adding children is done via a chaining method `WithChildren<T>()`, which properly sets the Parent and Children properties everywhere **(do not set Parent or Children manually)**.
 
 ## Observables
-`Observable<T>` is a simple class, which fires `Observable.Updated` event when `Observable.Value` is set. That can be intentionally avoided via `Observable.QuiteSet()`. In the UI system, properties that are related to rendering (Position, Size, Origin) are wrapped in Observable class, which already has a special event handler attached: whenever one of these properties is changed, the handler invokes `RequestRedraw()`.
+`Observable<T>` is a simple class, which fires `Observable.Updated` event when `Observable.Value` is set. That can be intentionally avoided via `Observable.QuietSet()`. In the UI system, properties that are related to rendering (Position, Size, Origin) are wrapped in Observable class, which already has a special event handler attached: whenever one of these properties is changed, the handler invokes `RequestRedraw()`.
 
 If you have an instance of `Observable<T> instance` and you want to make it redraw an element when updated, use the following syntax:
 
